@@ -1,0 +1,123 @@
+📸 ShutterFlow
+
+The lightweight, open-source CRM and client gallery tool built for modern photographers.
+
+ShutterFlow bridges the gap between bloated studio management suites and bare-bones image hosts. Designed to be fast, self-hostable, and privacy-focused, it gives independent photographers everything they need to manage leads, track shoots, and deliver stunning client galleries—without the hefty monthly subscription fees.
+
+✨ Features
+
+🗂️ Lightweight CRM
+
+Lead & Client Pipeline: Track inquiries from first contact to final gallery delivery with a simple Kanban board.
+
+Project & Shoot Tracking: Keep shoot dates, locations, shot lists, and client notes attached to every job.
+
+Simple Invoicing & Contracts: Generate clean PDF invoices and attach basic agreements directly to a client's profile (coming soon / plugin-ready).
+
+Automated Reminders: Optional email/webhook notifications for upcoming shoots and gallery expirations.
+
+🖼️ Client Galleries
+
+Responsive Masonry Grids: Beautiful, fast-loading galleries that look great on desktop, tablet, and mobile.
+
+Client Proofing: Let clients heart/favorite images, leave comments on specific photos, and submit their final selections.
+
+Flexible Downloads: Configure single-image downloads, full-resolution .zip exports, or web-sized social media sets.
+
+Access Controls: Protect galleries with PINs, passwords, or automatic expiration dates.
+
+Watermarking: Automatic on-the-fly watermark overlays for unpurchased or proofing images.
+
+⚡ Built for Speed & Ownership
+
+Self-Hostable: Run it on your own VPS, home server, or via Docker in minutes.
+
+Bring Your Own Storage: Store originals locally or connect directly to S3-compatible object storage (AWS S3, Cloudflare R2, Backblaze B2, MinIO).
+
+Modern Image Optimization: Automatic WebP/AVIF thumbnail generation so galleries load instantaneously.
+
+🚀 Quick Start (Docker)
+
+The easiest way to get ShutterFlow running is with Docker Compose.
+
+1. Clone the repository
+
+git clone https://github.com/yourusername/shutterflow.git
+cd shutterflow
+
+2. Configure your environment
+
+Copy the example environment file and update it with your settings:
+
+cp .env.example .env
+
+Key environment variables to configure:
+
+APP_URL=http://localhost:8080
+SECRET_KEY=your-super-secret-key-here
+
+# Database (SQLite by default, PostgreSQL supported)
+DATABASE_URL=sqlite:///./data/shutterflow.db
+
+# Storage (local or s3)
+STORAGE_DRIVER=local
+LOCAL_STORAGE_PATH=/app/uploads
+
+# Optional: S3-compatible storage
+# STORAGE_DRIVER=s3
+# S3_ENDPOINT=https://s3.amazonaws.com
+# S3_BUCKET=my-photo-galleries
+# S3_ACCESS_KEY=your-access-key
+# S3_SECRET_KEY=your-secret-key
+
+3. Start the container
+
+docker compose up -d
+
+Navigate to http://localhost:8080 to complete the initial admin account setup.
+
+🛠️ Tech Stack
+
+Frontend: React / TypeScript / Tailwind CSS
+
+Backend: Go / Node.js (adjust as needed for your repo)
+
+Image Processing: libvips (for blazing-fast resizing and watermarking)
+
+Database: SQLite (zero-config default) or PostgreSQL
+
+🗺️ Roadmap
+
+[x] Client & project CRUD operations
+
+[x] Drag-and-drop gallery uploads with auto-thumbnailing
+
+[x] Password-protected client proofing & favorites
+
+[ ] Stripe & PayPal integration for invoice payments
+
+[ ] Lightroom Classic export plugin
+
+[ ] Custom domain mapping per gallery
+
+[ ] Multi-user support for small studios
+
+🤝 Contributing
+
+Contributions are what make the open-source community amazing! Whether it's reporting a bug, proposing a new feature, or submitting a pull request, all help is welcome.
+
+Fork the repository
+
+Create your feature branch (git checkout -b feature/AmazingFeature)
+
+Commit your changes (git commit -m 'Add some AmazingFeature')
+
+Push to the branch (git push origin feature/AmazingFeature)
+
+Open a Pull Request
+
+📄 License
+
+Distributed under the MIT License. See LICENSE for more information.
+
+<p align="center"> Built with ❤️ for photographers who want to own their workflow. </p>
